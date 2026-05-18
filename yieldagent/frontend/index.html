@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>YiledAgent</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+      <button class="brand nav-link" type="button" data-page="dashboard" aria-label="YiledAgent dashboard">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" role="img">
+            <path d="M5 7.5C5 5.6 6.6 4 8.5 4H14v9.8c0 2.1-1.7 3.8-3.8 3.8H5V7.5Z" />
+            <path d="M18 4h5.5C25.4 4 27 5.6 27 7.5v10.1h-5.2c-2.1 0-3.8-1.7-3.8-3.8V4Z" />
+            <path d="M5 21.4h5.2c2.1 0 3.8 1.7 3.8 3.8V28H8.5C6.6 28 5 26.4 5 24.5v-3.1Z" />
+            <path d="M18 25.2c0-2.1 1.7-3.8 3.8-3.8H27v3.1c0 1.9-1.6 3.5-3.5 3.5H18v-2.8Z" />
+          </svg>
+        </span>
+        <span>YiledAgent</span>
+      </button>
+
+      <nav class="header-nav" aria-label="Primary navigation">
+        <button class="nav-link active" type="button" data-page="dashboard">Dashboard</button>
+        <button class="nav-link" type="button" data-page="farms">Farms</button>
+        <button class="nav-link" type="button" data-page="strategy">Strategy</button>
+        <button class="nav-link" type="button" data-page="risk">Risk</button>
+        <button class="nav-link" type="button" data-page="activity">Activity</button>
+      </nav>
+
+      <div class="wallet-bar" aria-label="Wallet controls">
+        <div class="language-switch" role="group" aria-label="Language">
+          <button class="active" type="button" data-locale-option="en">EN</button>
+          <button type="button" data-locale-option="zh">中文</button>
+        </div>
+        <button class="icon-button" type="button" aria-label="Notifications">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 10a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9Z" />
+            <path d="M10 21h4" />
+          </svg>
+        </button>
+        <button class="network-button" type="button">
+          <span class="network-icon">SUI</span>
+          <span>Sui</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+        </button>
+        <button class="wallet-button" type="button">
+          <span class="avatar">YA</span>
+          <span>0x9f4...YLED</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="9" y="9" width="11" height="11" rx="2" />
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <main id="main" class="main-content">
+        <section class="app-page active" data-page-panel="dashboard" aria-labelledby="dashboard-title">
+          <div class="page-title">
+            <div>
+              <h1 id="dashboard-title">Dashboard</h1>
+              <p>Review portfolio health, then use the Agent to adjust your stable-yield plan.</p>
+            </div>
+          </div>
+
+          <section id="metricGrid" class="metric-grid" aria-label="Portfolio metrics"></section>
+
+          <section class="dashboard-stack">
+            <article class="panel" aria-labelledby="dashboard-agent-title">
+              <div class="section-heading compact">
+                <div>
+                  <h2 id="dashboard-agent-title">Agent Summary</h2>
+                  <p>Current recommendation snapshot.</p>
+                </div>
+                <button class="ghost-button nav-link" type="button" data-page="strategy">View Plan</button>
+              </div>
+              <div id="dashboardAgentSummary" class="summary-block"></div>
+            </article>
+
+            <article class="panel" aria-labelledby="dashboard-farms-title">
+              <div class="section-heading compact">
+                <div>
+                  <h2 id="dashboard-farms-title">Largest Farms</h2>
+                  <p>Top allocations currently earning yield.</p>
+                </div>
+                <button class="ghost-button nav-link" type="button" data-page="farms">View Farms</button>
+              </div>
+              <div id="dashboardFarmList" class="stack-list"></div>
+            </article>
+          </section>
+        </section>
+
+        <section class="app-page" data-page-panel="farms" aria-labelledby="farms-title">
+          <div class="page-title">
+            <div>
+              <h1 id="farms-title">Farms</h1>
+              <p>Manage active allocations and compare approved Sui yield routes.</p>
+            </div>
+            <button id="rebalanceButton" class="ghost-button" type="button">Preview Rebalance</button>
+          </div>
+
+          <section class="section-block" aria-labelledby="active-title">
+            <div class="section-heading">
+              <div>
+                <h2 id="active-title">Your Farms</h2>
+                <p>Active allocations, target yield, realized earnings, and Agent caps.</p>
+              </div>
+            </div>
+            <div class="table-card">
+              <table>
+                <thead>
+                  <tr>
+                    <th>S/N</th>
+                    <th>Strategy Pools</th>
+                    <th>Risk</th>
+                    <th>Est. APY</th>
+                    <th>Amount Allocated</th>
+                    <th>Your Earnings</th>
+                    <th>Agent Cap</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="activeTable"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="section-block" aria-labelledby="available-title">
+            <div class="section-heading">
+              <div>
+                <h2 id="available-title">Available Farms</h2>
+                <p>Risk-adjusted opportunities the Agent can recommend, cap, or reject.</p>
+              </div>
+              <div class="table-tools">
+                <button class="filter-button" type="button">Filters</button>
+                <label class="search-field">
+                  <span class="sr-only">Search token pair</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7" />
+                    <path d="m16 16 4 4" />
+                  </svg>
+                  <input id="poolSearch" type="search" placeholder="Search strategy or token" />
+                </label>
+              </div>
+            </div>
+            <div class="table-card">
+              <table>
+                <thead>
+                  <tr>
+                    <th>S/N</th>
+                    <th>Token Pools</th>
+                    <th>Slippage</th>
+                    <th>Est. APY</th>
+                    <th>Available Liquidity</th>
+                    <th>Net APY</th>
+                    <th>Agent Cap</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="availableTable"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <section class="app-page" data-page-panel="strategy" aria-labelledby="strategy-title">
+          <div class="page-title">
+            <div>
+              <h1 id="strategy-title">Strategy</h1>
+              <p>Inspect the policy-bounded allocation plan before signing any transaction.</p>
+            </div>
+          </div>
+
+          <section class="agent-plan-card" aria-labelledby="agent-plan-title">
+            <div>
+              <p class="eyebrow">Agent Plan</p>
+              <h2 id="agent-plan-title">Target 12% APY with a 2% drawdown budget</h2>
+              <p id="agentSummary"></p>
+            </div>
+            <div id="agentBreakdown" class="agent-breakdown"></div>
+          </section>
+
+          <section class="two-column">
+            <article class="panel" aria-labelledby="selected-title">
+              <div class="section-heading compact">
+                <div>
+                  <h2 id="selected-title">Selected Routes</h2>
+                  <p>Where the Agent would allocate next.</p>
+                </div>
+              </div>
+              <div id="selectedRouteList" class="stack-list"></div>
+            </article>
+            <article class="panel" aria-labelledby="rejected-title">
+              <div class="section-heading compact">
+                <div>
+                  <h2 id="rejected-title">Rejected Routes</h2>
+                  <p>High APY routes that fail the current policy.</p>
+                </div>
+              </div>
+              <div id="rejectedRouteList" class="stack-list"></div>
+            </article>
+          </section>
+        </section>
+
+        <section class="app-page" data-page-panel="risk" aria-labelledby="risk-title">
+          <div class="page-title">
+            <div>
+              <h1 id="risk-title">Risk</h1>
+              <p>Live risk and Agent guardrails.</p>
+            </div>
+            <div id="riskLiveBadge" class="live-badge"></div>
+          </div>
+
+          <section id="riskGrid" class="insight-grid"></section>
+
+          <section class="panel" aria-labelledby="risk-exposure-title">
+            <div class="section-heading compact">
+              <div>
+                <h2 id="risk-exposure-title">Exposure Mix</h2>
+                <p>Current portfolio risk sleeves.</p>
+              </div>
+            </div>
+            <div id="exposureChart" class="exposure-chart" role="img" aria-label="Portfolio exposure distribution"></div>
+          </section>
+
+          <section class="panel security-panel" aria-labelledby="security-title">
+            <div class="section-heading compact">
+              <div>
+                <h2 id="security-title">Security Assurance Stack</h2>
+                <p>BitsLab-style audit, simulation, signature, scanner, and incident controls before Agent execution.</p>
+              </div>
+              <div id="securityPosture" class="security-posture"></div>
+            </div>
+            <div id="securityAssuranceGrid" class="security-assurance-grid"></div>
+          </section>
+
+          <section class="panel" aria-labelledby="rules-title">
+            <div class="section-heading compact">
+              <div>
+                <h2 id="rules-title">Live Risk Strategy Engine</h2>
+                <p>Every rule has a current value, threshold, status, and Agent action.</p>
+              </div>
+            </div>
+            <div id="riskRuleGrid" class="risk-rule-grid"></div>
+          </section>
+
+          <section class="risk-command-grid">
+            <article class="panel" aria-labelledby="alerts-title">
+              <div class="section-heading compact">
+                <div>
+                  <h2 id="alerts-title">Active Alerts</h2>
+                  <p>Events requiring monitoring or user awareness.</p>
+                </div>
+              </div>
+              <div id="riskAlertList" class="risk-timeline"></div>
+            </article>
+
+            <article class="panel" aria-labelledby="stress-title">
+              <div class="section-heading compact">
+                <div>
+                  <h2 id="stress-title">Stress Tests</h2>
+                  <p>Projected behavior under adverse scenarios.</p>
+                </div>
+              </div>
+              <div id="stressTestList" class="stress-list"></div>
+            </article>
+          </section>
+
+          <section class="panel" aria-labelledby="limits-title">
+            <div class="section-heading compact">
+              <div>
+                <h2 id="limits-title">Policy Limits</h2>
+                <p>Live utilization against Agent Wallet guardrails.</p>
+              </div>
+            </div>
+            <div id="limitList" class="limit-list"></div>
+          </section>
+        </section>
+
+        <section class="app-page" data-page-panel="activity" aria-labelledby="activity-title">
+          <div class="page-title">
+            <div>
+              <h1 id="activity-title">Activity</h1>
+              <p>Recent Agent simulations, alerts, user approvals, and risk reductions.</p>
+            </div>
+          </div>
+          <div id="activityList" class="activity-list"></div>
+        </section>
+      </main>
+
+      <section class="agent-composer" aria-labelledby="composer-title">
+        <div class="composer-box">
+          <div class="composer-title">
+            <span class="composer-dot" aria-hidden="true"></span>
+            <strong id="composer-title">Treasury Copilot</strong>
+            <span>Agent Wallet policy mode</span>
+          </div>
+          <label class="sr-only" for="agentPrompt">Describe your treasury need</label>
+          <textarea id="agentPrompt" rows="3" placeholder="Describe the asset management change you need">I have 100,000 USDC on Sui. Target 12% APY, max drawdown 2%, avoid unhedged SUI exposure, rebalance only when net APY improves by more than 0.7%.</textarea>
+
+          <div class="composer-toolbar">
+            <div class="composer-controls">
+              <button class="composer-icon-button" type="button" aria-label="Add context">+</button>
+              <label class="composer-input">
+                <span>Capital</span>
+                <input id="promptCapital" type="number" value="100000" min="1000" step="1000" />
+              </label>
+              <label class="composer-input">
+                <span>Target APY</span>
+                <input id="promptApy" type="number" value="12" min="4" max="25" step="0.25" />
+              </label>
+              <label class="composer-input">
+                <span>Max DD</span>
+                <input id="promptDrawdown" type="number" value="2" min="0.5" max="5" step="0.25" />
+              </label>
+              <div class="quick-prompts" aria-label="Quick prompts">
+                <button type="button" data-prompt="Prioritize T+0 liquidity and keep APY above 9%.">T+0 Liquidity</button>
+                <button type="button" data-prompt="Find a 12% APY plan with max drawdown below 2% and no unhedged SUI exposure.">12% / 2% DD</button>
+                <button type="button" data-prompt="Reduce reward dependency and move more capital into fixed yield and RWA routes.">Lower Rewards</button>
+              </div>
+            </div>
+
+            <div class="composer-actions">
+              <div class="composer-snapshot" id="agentSnapshot"></div>
+              <button id="dockRebalanceButton" class="composer-secondary" type="button">Preview</button>
+              <button id="submitPromptButton" class="composer-send" type="button" aria-label="Generate allocation">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h13" />
+                  <path d="m13 6 6 6-6 6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="promptResult" class="prompt-result" aria-live="polite"></div>
+      </section>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

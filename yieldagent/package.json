@@ -1,0 +1,12 @@
+{
+  "name": "yiledagent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node backend/src/server.mjs",
+    "start": "node backend/src/server.mjs",
+    "check": "node backend/src/server.mjs --check"
+  }
+}
+
